@@ -1,0 +1,74 @@
+{
+    "name": "ruvelo/laravel-dump-server",
+    "description": "Send dump() output to a terminal instead of the page, in Laravel 12 and 13: a drop-in successor to beyondcode/laravel-dump-server. Same command, config and class names, the right request for every dump, and dumps that still show when no server is listening.",
+    "keywords": [
+        "laravel",
+        "dump",
+        "dump-server",
+        "var-dumper",
+        "debug",
+        "dd",
+        "laravel-dump-server"
+    ],
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "François Bultez",
+            "homepage": "https://github.com/francoisbultez",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/http": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "symfony/var-dumper": "^7.2|^8.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.13",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
+    "conflict": {
+        "beyondcode/laravel-dump-server": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ruvelo\\DumpServer\\": "src/"
+        },
+        "files": [
+            "src/aliases.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ruvelo\\DumpServer\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ruvelo\\DumpServer\\DumpServerServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

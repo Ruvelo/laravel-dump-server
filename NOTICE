@@ -1,0 +1,12 @@
+Laravel Dump Server
+Copyright 2026 Francois Bultez
+
+This package continues beyondcode/laravel-dump-server
+(https://github.com/beyondcode/laravel-dump-server),
+Copyright Beyond Code GmbH, licensed under the MIT License.
+
+It keeps that package's API: the dump-server command and its options, the
+debug-server config and DUMP_SERVER_HOST, the command.dumpserver binding, and
+the class names of its service provider, command, Dumper and
+RequestContextProvider. The code was changed for Laravel 12 and 13;
+CHANGELOG.md and the README's "What changed, on purpose" list how.
