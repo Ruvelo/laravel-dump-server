@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-26
+
+### Fixed
+
+- `php artisan vendor:publish --provider="BeyondCode\DumpServer\DumpServerServiceProvider"`, as beyondcode's docs have it, publishes the config. Laravel files publishables under the real class name, so the old name published nothing.
+
 ## [1.0.0] - 2026-12-22
 
 First release: beyondcode/laravel-dump-server's API, for Laravel 12 and 13 on PHP 8.3+.
@@ -34,5 +40,6 @@ First release: beyondcode/laravel-dump-server's API, for Laravel 12 and 13 on PH
 - The Lumen `config_path()` helper.
 - The conflict with `spatie/laravel-ray`.
 
-[Unreleased]: https://github.com/Ruvelo/laravel-dump-server/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Ruvelo/laravel-dump-server/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Ruvelo/laravel-dump-server/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Ruvelo/laravel-dump-server/releases/tag/v1.0.0

@@ -7,6 +7,7 @@ namespace Ruvelo\DumpServer\Tests\Feature;
 use Illuminate\Support\ServiceProvider;
 use Orchestra\Testbench\Attributes\DefineEnvironment;
 use Ruvelo\DumpServer\DumpServerCommand;
+use Ruvelo\DumpServer\DumpServerServiceProvider;
 use Ruvelo\DumpServer\Tests\Fixtures\CapturingDumperProvider;
 use Ruvelo\DumpServer\Tests\TestCase;
 use Symfony\Component\VarDumper\Server\DumpServer;
@@ -41,6 +42,22 @@ class SettingsTest extends TestCase
 
         foreach (['debug-server-config', 'config'] as $tag) {
             $this->assertContains($target, ServiceProvider::pathsToPublish(null, $tag), $tag);
+        }
+    }
+
+    public function test_the_config_publishes_with_either_provider_name(): void
+    {
+        $target = config_path('debug-server.php');
+
+        foreach ([DumpServerServiceProvider::class, 'BeyondCode\DumpServer\DumpServerServiceProvider'] as $provider) {
+            $this->assertContains($target, ServiceProvider::pathsToPublish($provider), $provider);
+        }
+
+        try {
+            $this->artisan('vendor:publish', ['--provider' => 'BeyondCode\DumpServer\DumpServerServiceProvider', '--force' => true])->assertSuccessful();
+            $this->assertFileExists($target);
+        } finally {
+            @unlink($target);
         }
     }
 }
