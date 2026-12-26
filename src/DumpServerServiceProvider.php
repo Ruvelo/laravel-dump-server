@@ -15,6 +15,9 @@ use Symfony\Component\VarDumper\VarDumper;
 
 class DumpServerServiceProvider extends ServiceProvider
 {
+    /** beyondcode/laravel-dump-server's name for this provider. */
+    private const LEGACY_NAME = 'BeyondCode\\DumpServer\\DumpServerServiceProvider';
+
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/debug-server.php', 'debug-server');
@@ -35,6 +38,10 @@ class DumpServerServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../config/debug-server.php' => config_path('debug-server.php'),
             ], ['debug-server-config', 'config']);
+
+            // beyondcode/laravel-dump-server's docs publish with its provider's
+            // name, but Laravel files publishables under the real class name.
+            static::$publishes[self::LEGACY_NAME] = static::$publishes[static::class];
         }
     }
 

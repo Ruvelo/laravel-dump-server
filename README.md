@@ -16,6 +16,8 @@
 
 Sends `dump()` output to a terminal instead of the page or the API response, with [Symfony's dump server](https://symfony.com/doc/current/components/var_dumper.html#the-dump-server), as `beyondcode/laravel-dump-server` does. That package stops at Laravel 12: it won't install on Laravel 13. This one is for Laravel 12 and 13. Each dump says which request or command made it, Octane and queue workers included, and when no server is listening dumps show as they would without the package.
 
+Built to [the Ruvelo Five](https://ruvelo.github.io/#five): compact, correct, clear, complete, customisable.
+
 ## Quick start
 
 ```
@@ -77,6 +79,8 @@ Or publish the config file to `config/debug-server.php`:
 ```
 php artisan vendor:publish --tag=debug-server-config
 ```
+
+`--provider="Ruvelo\DumpServer\DumpServerServiceProvider"` works too, and so does beyondcode's `--provider="BeyondCode\DumpServer\DumpServerServiceProvider"`.
 
 `VAR_DUMPER_FORMAT`, Symfony's own setting, wins when it's set: `html` or `cli` keep dumps local, `server` or a `tcp://` address send them where it says.
 
